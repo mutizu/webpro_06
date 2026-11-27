@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>新規登録</title>
+</head>
+<body>
+  <h2>駅の新規登録</h2>
+  <form action="/keiyo2" method="POST">
+    <label for="code">駅コード</label>
+    <input type="text" name="code" id="code" placeholder="JE13" required><br>
+    <label for="name">駅名</label>
+    <input type="text" name="name" id="name" placeholder="幕張豊砂駅" required><br>
+    <label for="change">乗り換え線</label>
+    <input type="text" name="change" id="change" placeholder="なければ空欄"><br>
+    <label for="passengers">乗車人員（1日平均）</label>
+    <input type="number" name="passengers" id="passengers" min="0" required>人<br>
+    <label for="distance">東京駅からの距離</label>
+    <input type="number" name="distance" id="distance" min="0" step="0.1" required>km<br>
+    <input type="submit" value="登録">
+  </form>
+  <p><a href="/keiyo2">駅一覧に戻る</a></p>
+</body>
+</html>
