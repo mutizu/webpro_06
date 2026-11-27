@@ -3,6 +3,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
@@ -36,13 +37,18 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
-// 一覧表示
+// 一覧
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', { data: station2 });
 });
 
-// 詳細表示（/keiyo2/0 なら station2 の0番目）
+// 新規登録のフォームへ（/keiyo2/:number より先に書く）
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
+});
+
+// 詳細表示（Read）
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
@@ -51,21 +57,68 @@ app.get("/keiyo2/:number", (req, res) => {
     res.status(404).send('その駅は登録されていません');
     return;
   }
-  res.render('keiyo2_detail', { data: detail, number: number });
+  res.render('keiyo2_detail', { id: number, data: detail });
 });
 
-// データ追加（public/keiyo2_add.html のフォームから受け取る）
-app.get("/keiyo2_add", (req, res) => {
-  let newdata = {
-    id: station2.length + 1,
-    code: req.query.code,
-    name: req.query.name,
-    change: req.query.change,
-    passengers: Number( req.query.passengers ),
-    distance: Number( req.query.distance )
-  };
-  station2.push( newdata );
-  // 追加したデータを確認できるように一覧ページへ移動する
+// 新規登録の処理（Create）
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  // 削除したあとでもIDが重複しないように，最後のIDの次の番号にする
+  let id = 1;
+  if( station2.length > 0 ) id = station2[ station2.length - 1 ].id + 1;
+  station2.push( {
+    id: id,
+    code: req.body.code,
+    name: req.body.name,
+    change: req.body.change,
+    passengers: Number( req.body.passengers ),
+    distance: Number( req.body.distance )
+  } );
+  console.log( station2 );
+  res.redirect('/keiyo2');
+});
+
+// 編集フォーム（Update）
+app.get("/keiyo2/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  if( detail == undefined ) {
+    res.status(404).send('その駅は登録されていません');
+    return;
+  }
+  res.render('keiyo2_edit', { id: number, data: detail });
+});
+
+// 更新の処理（Update）
+app.post("/keiyo2/update/:number", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( station2[ number ] == undefined ) {
+    res.status(404).send('その駅は登録されていません');
+    return;
+  }
+  station2[ number ].code = req.body.code;
+  station2[ number ].name = req.body.name;
+  station2[ number ].change = req.body.change;
+  station2[ number ].passengers = Number( req.body.passengers );
+  station2[ number ].distance = Number( req.body.distance );
+  console.log( station2 );
+  // 変更した結果が確認できるように詳細ページへ移動する
+  res.redirect('/keiyo2/' + number);
+});
+
+// 削除の処理（Delete）
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( station2[ number ] == undefined ) {
+    res.status(404).send('その駅は登録されていません');
+    return;
+  }
+  station2.splice( number, 1 );
   res.redirect('/keiyo2');
 });
 
