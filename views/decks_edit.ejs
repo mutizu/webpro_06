@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/decks/update/<%= id %>" method="post">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr>
+        <td><label for="name">デッキ名</label></td>
+        <td><input type="text" name="name" id="name" value="<%= data.name %>" required></td>
+      </tr>
+      <tr>
+        <td>クラス</td>
+        <td>
+          <% let i = 1 %>
+          <% for( let c of classes ) { %>
+          <input type="radio" name="class" id="class<%= i %>" value="<%= c %>"<% if( c == data.class ) { %> checked<% } %> required>
+          <label for="class<%= i %>"><%= c %></label>
+          <% i += 1 %>
+          <% } %>
+        </td>
+      </tr>
+      <tr>
+        <td><label for="memo">メモ</label></td>
+        <td><input type="text" name="memo" id="memo" value="<%= data.memo %>"></td>
+      </tr>
+    </table>
+    <p><input type="submit" value="更新"></p>
+  </form>
+  <p><a href="/decks/<%= id %>">詳細に戻る</a>　<a href="/decks">デッキ一覧に戻る</a></p>
+</body>
+</html>

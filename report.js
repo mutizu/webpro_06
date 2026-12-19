@@ -61,4 +61,46 @@ app.post("/decks", (req, res) => {
   res.redirect('/decks');
 });
 
+// 編集フォーム（Update）
+app.get("/decks/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = decks[ number ];
+  if( detail == undefined ) {
+    res.send('そのデッキは登録されていません');
+    return;
+  }
+  res.render('decks_edit', { id: number, data: detail, classes: deck_classes });
+});
+
+// 更新の処理（Update）
+app.post("/decks/update/:number", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( decks[ number ] == undefined ) {
+    res.send('そのデッキは登録されていません');
+    return;
+  }
+  decks[ number ].name = req.body.name;
+  decks[ number ].class = req.body.class;
+  decks[ number ].memo = req.body.memo;
+  console.log( decks );
+  // 変更した結果が確認できるように詳細ページへ移動する
+  res.redirect('/decks/' + number);
+});
+
+// 削除の処理（Delete）
+app.get("/decks/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  if( decks[ number ] == undefined ) {
+    res.send('そのデッキは登録されていません');
+    return;
+  }
+  decks.splice( number, 1 );
+  console.log( decks );
+  res.redirect('/decks');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
