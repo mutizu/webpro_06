@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>対戦履歴</title>
+</head>
+<body>
+  <h2>シャドバ 対戦履歴</h2>
+  <% if( deck != "" ) { %>
+  <p>1つのデッキの対戦だけを表示しています．<a href="/matches">すべて表示する</a></p>
+  <% } %>
+  <p><%= rows.length %>試合　<%= win %>勝<%= rows.length - win %>敗　勝率 <%= rate( win, rows.length ) %></p>
+  <table>
+    <tr><th>日付</th><th>使ったデッキ</th><th>対戦形式</th><th>相手のクラス</th><th>相手のデッキタイプ</th><th>先攻・後攻</th><th>勝敗</th><th>決着ターン</th></tr>
+    <% for( let row of rows ) { %>
+    <tr>
+      <td><a href="/matches/<%= row.number %>"><%= row.data.date %></a></td>
+      <td><%= row.deck_name %></td>
+      <td><%= row.data.mode %></td>
+      <td><%= row.data.opponent %></td>
+      <td><%= row.data.opponent_type %></td>
+      <td><%= row.data.turn %></td>
+      <td><%= row.data.result %></td>
+      <td><%= row.data.turns %></td>
+    </tr>
+    <% } %>
+  </table>
+  <p>日付をクリックすると詳細を表示します．</p>
+  <p><a href="/decks">デッキ一覧へ</a></p>
+</body>
+</html>

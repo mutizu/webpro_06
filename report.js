@@ -1,6 +1,6 @@
 "use strict";
 // レポート用のWebアプリ
-// 起動：node report.js → http://localhost:8080/decks
+// 起動：node report.js → http://localhost:8080/decks または http://localhost:8080/matches
 const express = require("express");
 const app = express();
 
@@ -21,10 +21,42 @@ let decks = [
   { id:4, name:"証拠ナイトメア", class:"ナイトメア", memo:"徒姫＆大佐ナイトメアに改名しませんか？ガロゼ投げんのが一番気持ちいい．" },
 ];
 
+// 勝率を「60%」のような文字にする（試合数が0なら「-」）
+function rate( win, total ) {
+  if( total == 0 ) return '-';
+  return Math.floor( win / total * 100 ) + '%';
+}
+// テンプレートからも rate() を使えるようにする
+app.locals.rate = rate;
+
+// 対戦履歴から，あるデッキの勝ち数と試合数を数える
+function deckRecord( deck_id ) {
+  let win = 0;
+  let total = 0;
+  for( let m of matches ) {
+    if( m.deck_id != deck_id ) continue;
+    if( m.mode != "ランクマッチ" ) continue;
+    total += 1;
+    if( m.result == "勝ち" ) win += 1;
+  }
+  return { win: win, total: total };
+}
+
+// idからデッキ名を探す（見つからなければ削除されたデッキ）
+function deckName( id ) {
+  for( let d of decks ) {
+    if( d.id == id ) return d.name;
+  }
+  return "（削除されたデッキ）";
+}
+
 // 一覧
 app.get("/decks", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  res.render('decks', { data: decks });
+  // デッキごとの戦績を対戦履歴から数える
+  const records = [];
+  for( let d of decks ) records.push( deckRecord( d.id ) );
+  res.render('decks', { data: decks, records: records });
 });
 
 // 新規登録のフォームへ（/decks/:number より先に書く）
@@ -41,7 +73,7 @@ app.get("/decks/:number", (req, res) => {
     res.send('そのデッキは登録されていません');
     return;
   }
-  res.render('decks_detail', { id: number, data: detail });
+  res.render('decks_detail', { id: number, data: detail, record: deckRecord( detail.id ) });
 });
 
 // 新規登録の処理（Create）
@@ -101,6 +133,54 @@ app.get("/decks/delete/:number", (req, res) => {
   decks.splice( number, 1 );
   console.log( decks );
   res.redirect('/decks');
+});
+
+// ===== 2. 対戦履歴 =====
+
+// 選択肢
+const match_modes = [ "ランクマッチ", "ルームマッチ" ];
+const match_turns = [ "先攻", "後攻" ];
+const match_results = [ "勝ち", "負け" ];
+
+// 1試合が1つのオブジェクト．deck_id で使ったデッキを表す
+let matches = [
+  { id:1, date:"2026-12-12", deck_id:1, mode:"ランクマッチ", opponent:"ナイトメア", opponent_type:"証拠ナイトメア", turn:"先攻", result:"勝ち", turns:8, memo:"" },
+  { id:2, date:"2026-12-12", deck_id:1, mode:"ランクマッチ", opponent:"エルフ", opponent_type:"アグロエルフ", turn:"後攻", result:"負け", turns:6, memo:"序盤の展開に追いつけなかった" },
+  { id:3, date:"2026-12-13", deck_id:2, mode:"ランクマッチ", opponent:"ビショップ", opponent_type:"うさぎビショップ", turn:"先攻", result:"負け", turns:10, memo:"" },
+  { id:4, date:"2026-12-13", deck_id:2, mode:"ルームマッチ", opponent:"ドラゴン", opponent_type:"ランプドラゴン", turn:"後攻", result:"勝ち", turns:9, memo:"" },
+  { id:5, date:"2026-12-14", deck_id:4, mode:"ランクマッチ", opponent:"ロイヤル", opponent_type:"海賊ロイヤル", turn:"後攻", result:"勝ち", turns:8, memo:"ガロゼ投げて勝ち" },
+  { id:6, date:"2026-12-14", deck_id:3, mode:"ランクマッチ", opponent:"ネメシス", opponent_type:"謎のネメシス", turn:"先攻", result:"勝ち", turns:7, memo:"" },
+];
+
+// 一覧
+app.get("/matches", (req, res) => {
+  const deck = req.query.deck || "";
+  const rows = [];
+  let win = 0;
+  for( let i = 0; i < matches.length; i++ ) {
+    const m = matches[i];
+    if( deck != "" && m.deck_id != deck ) continue;
+    // number は詳細ページのURLに使う配列の番号
+    rows.push( { number: i, data: m, deck_name: deckName( m.deck_id ) } );
+    if( m.result == "勝ち" ) win += 1;
+  }
+  // 日付の新しい順に並べる
+  rows.sort( (a, b) => {
+    if( a.data.date != b.data.date ) return a.data.date < b.data.date ? 1 : -1;
+    return b.data.id - a.data.id;
+  } );
+  res.render('matches', { rows: rows, win: win, deck: deck });
+});
+
+// 詳細表示（Read）
+app.get("/matches/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = matches[ number ];
+  if( detail == undefined ) {
+    res.send('その対戦は登録されていません');
+    return;
+  }
+  res.render('matches_detail', { id: number, data: detail, deck_name: deckName( detail.deck_id ) });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

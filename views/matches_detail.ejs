@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>対戦の詳細</title>
+</head>
+<body>
+  <h2><%= data.date %> の対戦</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>日付</td><td><%= data.date %></td></tr>
+    <tr><td>使ったデッキ</td><td><%= deck_name %></td></tr>
+    <tr><td>対戦形式</td><td><%= data.mode %></td></tr>
+    <tr><td>相手のクラス</td><td><%= data.opponent %></td></tr>
+    <tr><td>相手のデッキタイプ</td><td><%= data.opponent_type %></td></tr>
+    <tr><td>先攻・後攻</td><td><%= data.turn %></td></tr>
+    <tr><td>勝敗</td><td><%= data.result %></td></tr>
+    <tr><td>決着ターン</td><td><%= data.turns %>ターン</td></tr>
+    <tr><td>メモ</td><td><%= data.memo %></td></tr>
+  </table>
+  <p><a href="/matches">対戦履歴に戻る</a></p>
+</body>
+</html>
