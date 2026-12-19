@@ -7,7 +7,7 @@
 <body>
   <h2>シャドバ デッキ一覧</h2>
   <table>
-    <tr><th>ID</th><th>デッキ名</th><th>クラス</th><th>タイプ</th><th>勝率</th></tr>
+    <tr><th>ID</th><th>デッキ名</th><th>クラス</th><th>勝率</th></tr>
     <% let number = 0 %>
     <% for( let row of data ) { %>
     <%
@@ -19,7 +19,6 @@
       <td><%= row.id %></td>
       <td><a href="/decks/<%= number %>"><%= row.name %></a></td>
       <td><%= row.class %></td>
-      <td><%= row.type %></td>
       <td><%= rate %></td>
     </tr>
     <% number += 1 %>

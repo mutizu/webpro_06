@@ -12,19 +12,30 @@ app.use(express.urlencoded({ extended: true }));
 
 // クラスとタイプの選択肢（編集フォームのラジオボタンで使う）
 const deck_classes = [ "エルフ", "ロイヤル", "ウィッチ", "ドラゴン", "ナイトメア", "ビショップ", "ネメシス" ];
-const deck_types = [ "アグロ", "ミッドレンジ", "コントロール" ];
 
 let decks = [
-  { id:1, name:"進化ロイヤル", class:"ロイヤル", type:"ミッドレンジ", win:12, lose:8, memo:"序盤は盤面を取ることを優先する" },
-  { id:2, name:"アグロエルフ", class:"エルフ", type:"アグロ", win:9, lose:7, memo:"序盤から展開して早めに相手の体力を削る" },
-  { id:3, name:"ランプドラゴン", class:"ドラゴン", type:"コントロール", win:5, lose:6, memo:"PPを増やして大型フォロワーで押し切る" },
-  { id:4, name:"スペルウィッチ", class:"ウィッチ", type:"コントロール", win:3, lose:4, memo:"スペルで盤面を処理しながら終盤まで耐える" },
+  { id:1, name:"海賊ロイヤル", class:"ロイヤル", win:12, lose:8, memo:"金貨の管理と旗のカウントを良く見ないと事故る．アルメリゼ着地で簡単に．" },
+  { id:2, name:"秘術ウィッチ（引っ越し入）", class:"ウィッチ", win:9, lose:7, memo:"土20溜まったら相手がリタイアしていく．キマイラ手札に持ってませんよ？" },
+  { id:3, name:"うさぎビショップ", class:"ビショップ", win:5, lose:6, memo:"アグロミッドレンジコントロール枯渇，tire1めっちゃ勝てるでもおもんない" },
+  { id:4, name:"証拠ナイトメア", class:"ナイトメア", win:3, lose:4, memo:"徒姫＆大佐ナイトメアに改名しませんか？ガロゼ投げんのが一番気持ちいい．" },
 ];
 
 // 一覧
 app.get("/decks", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('decks', { data: decks });
+});
+
+// 詳細表示（Read）
+app.get("/decks/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = decks[ number ];
+  if( detail == undefined ) {
+    res.send('そのデッキは登録されていません');
+    return;
+  }
+  res.render('decks_detail', { id: number, data: detail });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
