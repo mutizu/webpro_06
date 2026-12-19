@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>デッキの登録</title>
+</head>
+<body>
+  <h2>デッキの登録</h2>
+  <form action="/decks" method="post">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr>
+        <td><label for="name">デッキ名</label></td>
+        <td><input type="text" name="name" id="name" required></td>
+      </tr>
+      <tr>
+        <td>クラス</td>
+        <td>
+          <input type="radio" name="class" id="class1" value="エルフ" required>
+          <label for="class1">エルフ</label>
+          <input type="radio" name="class" id="class2" value="ロイヤル">
+          <label for="class2">ロイヤル</label>
+          <input type="radio" name="class" id="class3" value="ウィッチ">
+          <label for="class3">ウィッチ</label>
+          <input type="radio" name="class" id="class4" value="ドラゴン">
+          <label for="class4">ドラゴン</label>
+          <input type="radio" name="class" id="class5" value="ナイトメア">
+          <label for="class5">ナイトメア</label>
+          <input type="radio" name="class" id="class6" value="ビショップ">
+          <label for="class6">ビショップ</label>
+          <input type="radio" name="class" id="class7" value="ネメシス">
+          <label for="class7">ネメシス</label>
+        </td>
+      </tr>
+      <tr>
+        <td><label for="memo">メモ</label></td>
+        <td><input type="text" name="memo" id="memo"></td>
+      </tr>
+    </table>
+    <p><input type="submit" value="登録"></p>
+  </form>
+  <p><a href="/decks">デッキ一覧に戻る</a></p>
+</body>
+</html>

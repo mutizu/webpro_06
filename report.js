@@ -10,20 +10,26 @@ app.use(express.urlencoded({ extended: true }));
 
 // ===== 1. シャドバ デッキ管理 =====
 
-// クラスとタイプの選択肢（編集フォームのラジオボタンで使う）
+// クラスの選択肢（編集フォームのラジオボタンで使う）
 const deck_classes = [ "エルフ", "ロイヤル", "ウィッチ", "ドラゴン", "ナイトメア", "ビショップ", "ネメシス" ];
 
+// 勝ち数・負け数は持たせない（対戦履歴を記録すると，そこから自動で数える）
 let decks = [
-  { id:1, name:"海賊ロイヤル", class:"ロイヤル", win:12, lose:8, memo:"金貨の管理と旗のカウントを良く見ないと事故る．アルメリゼ着地で簡単に．" },
-  { id:2, name:"秘術ウィッチ（引っ越し入）", class:"ウィッチ", win:9, lose:7, memo:"土20溜まったら相手がリタイアしていく．キマイラ手札に持ってませんよ？" },
-  { id:3, name:"うさぎビショップ", class:"ビショップ", win:5, lose:6, memo:"アグロミッドレンジコントロール枯渇，tire1めっちゃ勝てるでもおもんない" },
-  { id:4, name:"証拠ナイトメア", class:"ナイトメア", win:3, lose:4, memo:"徒姫＆大佐ナイトメアに改名しませんか？ガロゼ投げんのが一番気持ちいい．" },
+  { id:1, name:"海賊ロイヤル", class:"ロイヤル", memo:"金貨の管理と旗のカウントを良く見ないと事故る．アルメリゼ着地で簡単に．" },
+  { id:2, name:"秘術ウィッチ（引っ越し入）", class:"ウィッチ", memo:"土20溜まったら相手がリタイアしていく．キマイラ手札に持ってませんよ？" },
+  { id:3, name:"うさぎビショップ", class:"ビショップ", memo:"アグロミッドレンジコントロール枯渇，tire1めっちゃ勝てるでもおもんない" },
+  { id:4, name:"証拠ナイトメア", class:"ナイトメア", memo:"徒姫＆大佐ナイトメアに改名しませんか？ガロゼ投げんのが一番気持ちいい．" },
 ];
 
 // 一覧
 app.get("/decks", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('decks', { data: decks });
+});
+
+// 新規登録のフォームへ（/decks/:number より先に書く）
+app.get("/decks/create", (req, res) => {
+  res.redirect('/public/decks_new.html');
 });
 
 // 詳細表示（Read）
@@ -36,6 +42,23 @@ app.get("/decks/:number", (req, res) => {
     return;
   }
   res.render('decks_detail', { id: number, data: detail });
+});
+
+// 新規登録の処理（Create）
+app.post("/decks", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  // 削除したあとでもIDが重複しないように，最後のIDの次の番号にする
+  let id = 1;
+  if( decks.length > 0 ) id = decks[ decks.length - 1 ].id + 1;
+  decks.push( {
+    id: id,
+    name: req.body.name,
+    class: req.body.class,
+    memo: req.body.memo
+  } );
+  console.log( decks );
+  res.redirect('/decks');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

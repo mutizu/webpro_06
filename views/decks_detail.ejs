@@ -5,22 +5,12 @@
   <title><%= data.name %></title>
 </head>
 <body>
-  <%
-    // 勝率は保存せず，表示するときに計算する（試合数が0なら「-」）
-    const total = data.win + data.lose;
-    let rate = '-';
-    if( total > 0 ) rate = Math.floor( data.win / total * 100 ) + '%';
-  %>
   <h2><%= data.name %>の詳細</h2>
   <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>ID</td><td><%= data.id %></td></tr>
     <tr><td>デッキ名</td><td><%= data.name %></td></tr>
     <tr><td>クラス</td><td><%= data.class %></td></tr>
-    <tr><td>勝ち数</td><td><%= data.win %>勝</td></tr>
-    <tr><td>負け数</td><td><%= data.lose %>敗</td></tr>
-    <tr><td>試合数</td><td><%= total %>試合</td></tr>
-    <tr><td>勝率</td><td><%= rate %></td></tr>
     <tr><td>メモ</td><td><%= data.memo %></td></tr>
   </table>
   <p><a href="/decks/edit/<%= id %>">編集</a>　<a href="/decks/delete/<%= id %>">削除</a></p>

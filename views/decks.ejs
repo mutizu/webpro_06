@@ -7,19 +7,13 @@
 <body>
   <h2>シャドバ デッキ一覧</h2>
   <table>
-    <tr><th>ID</th><th>デッキ名</th><th>クラス</th><th>勝率</th></tr>
+    <tr><th>ID</th><th>デッキ名</th><th>クラス</th></tr>
     <% let number = 0 %>
     <% for( let row of data ) { %>
-    <%
-      // 勝率は保存せず，表示するときに計算する（試合数が0なら「-」）
-      let rate = '-';
-      if( row.win + row.lose > 0 ) rate = Math.floor( row.win / ( row.win + row.lose ) * 100 ) + '%';
-    %>
     <tr>
       <td><%= row.id %></td>
       <td><a href="/decks/<%= number %>"><%= row.name %></a></td>
       <td><%= row.class %></td>
-      <td><%= rate %></td>
     </tr>
     <% number += 1 %>
     <% } %>
