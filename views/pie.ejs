@@ -1,0 +1,6 @@
+<%# 勝率の円グラフ．include('pie', { win: 勝ち数, total: 試合数, size: 'small' }) のように使う %>
+<%# CSSの conic-gradient で，勝ちの割合（--p）だけ緑，残りを赤で塗る %>
+<% let p = 0; if( total > 0 ) p = Math.floor( win / total * 100 ); %>
+<div class="pie <%= locals.size || '' %><% if( total == 0 ) { %> empty<% } %>" style="--p: <%= p %>;">
+  <span><%= rate( win, total ) %></span>
+</div>
