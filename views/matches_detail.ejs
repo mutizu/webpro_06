@@ -2,24 +2,31 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>対戦の詳細</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <h2><%= data.date %> の対戦</h2>
-  <table>
-    <tr><th>項目</th><th>データ</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>日付</td><td><%= data.date %></td></tr>
-    <tr><td>使ったデッキ</td><td><%= deck_name %></td></tr>
-    <tr><td>対戦形式</td><td><%= data.mode %></td></tr>
-    <tr><td>相手のクラス</td><td><%= data.opponent %></td></tr>
-    <tr><td>相手のデッキタイプ</td><td><%= data.opponent_type %></td></tr>
-    <tr><td>先攻・後攻</td><td><%= data.turn %></td></tr>
-    <tr><td>勝敗</td><td><%= data.result %></td></tr>
-    <tr><td>決着ターン</td><td><%= data.turns %>ターン</td></tr>
-    <tr><td>メモ</td><td><%= data.memo %></td></tr>
-  </table>
-  <p><a href="/matches/edit/<%= id %>">編集</a>　<a href="/matches/delete/<%= id %>">削除</a></p>
-  <p><a href="/matches">対戦履歴に戻る</a></p>
+  <%- include('nav') %>
+  <main>
+    <h1><%= data.date %> の対戦 <span class="result" data-result="<%= data.result %>"><%= data.result %></span></h1>
+    <table class="detail">
+      <tr><th>ID</th><td><%= data.id %></td></tr>
+      <tr><th>日付</th><td><%= data.date %></td></tr>
+      <tr><th>使ったデッキ</th><td><%= deck_name %></td></tr>
+      <tr><th>対戦形式</th><td><%= data.mode %></td></tr>
+      <tr><th>相手のクラス</th><td><span class="cls" data-class="<%= data.opponent %>"><%= data.opponent %></span></td></tr>
+      <tr><th>相手のデッキタイプ</th><td><%= data.opponent_type %></td></tr>
+      <tr><th>先攻・後攻</th><td><%= data.turn %></td></tr>
+      <tr><th>勝敗</th><td><%= data.result %></td></tr>
+      <tr><th>決着ターン</th><td><%= data.turns %>ターン</td></tr>
+      <tr><th>メモ</th><td class="memo"><%= data.memo %></td></tr>
+    </table>
+    <p class="actions">
+      <a class="btn" href="/matches/edit/<%= id %>">編集</a>
+      <a class="btn danger" href="/matches/delete/<%= id %>">削除</a>
+      <a href="/matches">対戦履歴に戻る</a>
+    </p>
+  </main>
 </body>
 </html>

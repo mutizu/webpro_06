@@ -2,27 +2,33 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>デッキ一覧</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <h2>シャドバ デッキ一覧</h2>
-  <table>
-    <tr><th>ID</th><th>デッキ名</th><th>クラス</th><th>戦績</th><th>勝率</th></tr>
-    <% let number = 0 %>
-    <% for( let row of data ) { %>
-    <tr>
-      <td><%= row.id %></td>
-      <td><a href="/decks/<%= number %>"><%= row.name %></a></td>
-      <td><%= row.class %></td>
-      <%# 戦績は対戦履歴から数えたもの（report.js の deckRecord） %>
-      <td><%= records[number].win %>勝<%= records[number].total - records[number].win %>敗</td>
-      <td><%= rate( records[number].win, records[number].total ) %></td>
-    </tr>
-    <% number += 1 %>
-    <% } %>
-  </table>
-  <p>デッキ名をクリックすると詳細を表示します．</p>
-  <p><a href="/decks/create">デッキを追加する</a></p>
-  <p><a href="/matches">対戦履歴へ</a></p>
+  <%- include('nav') %>
+  <main>
+    <h1>デッキ一覧</h1>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ID</th><th>デッキ名</th><th>クラス</th><th>戦績（ランクマ）</th><th>勝率</th></tr>
+        <% let number = 0 %>
+        <% for( let row of data ) { %>
+        <tr>
+          <td><%= row.id %></td>
+          <td><a href="/decks/<%= number %>"><%= row.name %></a></td>
+          <td><span class="cls" data-class="<%= row.class %>"><%= row.class %></span></td>
+          <%# 戦績は対戦履歴から数えたもの（report.js の deckRecord） %>
+          <td><%= records[number].win %>勝<%= records[number].total - records[number].win %>敗</td>
+          <td class="rate-cell"><%- include('pie', { win: records[number].win, total: records[number].total, size: 'small' }) %> <%= rate( records[number].win, records[number].total ) %></td>
+        </tr>
+        <% number += 1 %>
+        <% } %>
+      </table>
+    </div>
+    <p class="hint">デッキ名をクリックすると詳細を表示します．</p>
+    <p class="actions"><a class="btn" href="/decks/create">＋ デッキを追加する</a></p>
+  </main>
 </body>
 </html>

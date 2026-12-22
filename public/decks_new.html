@@ -2,43 +2,51 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>デッキの登録</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <h2>デッキの登録</h2>
-  <form action="/decks" method="post">
-    <table>
-      <tr><th>項目</th><th>データ</th></tr>
-      <tr>
-        <td><label for="name">デッキ名</label></td>
-        <td><input type="text" name="name" id="name" required></td>
-      </tr>
-      <tr>
-        <td>クラス</td>
-        <td>
-          <input type="radio" name="class" id="class1" value="エルフ" required>
-          <label for="class1">エルフ</label>
-          <input type="radio" name="class" id="class2" value="ロイヤル">
-          <label for="class2">ロイヤル</label>
-          <input type="radio" name="class" id="class3" value="ウィッチ">
-          <label for="class3">ウィッチ</label>
-          <input type="radio" name="class" id="class4" value="ドラゴン">
-          <label for="class4">ドラゴン</label>
-          <input type="radio" name="class" id="class5" value="ナイトメア">
-          <label for="class5">ナイトメア</label>
-          <input type="radio" name="class" id="class6" value="ビショップ">
-          <label for="class6">ビショップ</label>
-          <input type="radio" name="class" id="class7" value="ネメシス">
-          <label for="class7">ネメシス</label>
-        </td>
-      </tr>
-      <tr>
-        <td><label for="memo">メモ</label></td>
-        <td><input type="text" name="memo" id="memo"></td>
-      </tr>
-    </table>
-    <p><input type="submit" value="登録"></p>
-  </form>
-  <p><a href="/decks">デッキ一覧に戻る</a></p>
+  <!-- 静的なHTMLなので，共通メニュー（views/nav.ejs）と同じものを直接書いている -->
+  <header class="nav">
+    <span class="nav-title">シャドバ戦績ノート</span>
+    <a href="/matches">対戦履歴</a>
+    <a href="/decks">デッキ管理</a>
+  </header>
+  <main>
+    <h1>デッキの登録</h1>
+    <form action="/decks" method="post">
+      <table class="form">
+        <tr>
+          <th><label for="name">デッキ名</label></th>
+          <td><input type="text" name="name" id="name" required></td>
+        </tr>
+        <tr>
+          <th>クラス</th>
+          <td class="choices">
+            <input type="radio" name="class" id="class1" value="エルフ" required>
+            <label for="class1"><span class="cls" data-class="エルフ">エルフ</span></label>
+            <input type="radio" name="class" id="class2" value="ロイヤル">
+            <label for="class2"><span class="cls" data-class="ロイヤル">ロイヤル</span></label>
+            <input type="radio" name="class" id="class3" value="ウィッチ">
+            <label for="class3"><span class="cls" data-class="ウィッチ">ウィッチ</span></label>
+            <input type="radio" name="class" id="class4" value="ドラゴン">
+            <label for="class4"><span class="cls" data-class="ドラゴン">ドラゴン</span></label>
+            <input type="radio" name="class" id="class5" value="ナイトメア">
+            <label for="class5"><span class="cls" data-class="ナイトメア">ナイトメア</span></label>
+            <input type="radio" name="class" id="class6" value="ビショップ">
+            <label for="class6"><span class="cls" data-class="ビショップ">ビショップ</span></label>
+            <input type="radio" name="class" id="class7" value="ネメシス">
+            <label for="class7"><span class="cls" data-class="ネメシス">ネメシス</span></label>
+          </td>
+        </tr>
+        <tr>
+          <th><label for="memo">メモ</label></th>
+          <td><input type="text" name="memo" id="memo"></td>
+        </tr>
+      </table>
+      <p class="actions"><input class="btn" type="submit" value="登録"> <a href="/decks">デッキ一覧に戻る</a></p>
+    </form>
+  </main>
 </body>
 </html>

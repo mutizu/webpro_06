@@ -2,72 +2,75 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>対戦を記録する</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <h2>対戦を記録する</h2>
+  <%- include('nav') %>
+  <main>
+  <h1>対戦を記録する</h1>
   <form action="/matches" method="post">
-    <table>
-      <tr><th>項目</th><th>データ</th></tr>
+    <table class="form">
       <tr>
-        <td><label for="date">日付</label></td>
+        <th><label for="date">日付</label></th>
         <td><input type="date" name="date" id="date" value="<%= today %>" required></td>
       </tr>
       <tr>
-        <td>使ったデッキ</td>
-        <td>
+        <th>使ったデッキ</th>
+        <td class="choices">
           <% for( let d of decks ) { %>
           <label><input type="radio" name="deck_id" value="<%= d.id %>" required><%= d.name %></label>
           <% } %>
         </td>
       </tr>
       <tr>
-        <td>対戦形式</td>
-        <td>
+        <th>対戦形式</th>
+        <td class="choices">
           <% for( let m of modes ) { %>
           <label><input type="radio" name="mode" value="<%= m %>" required><%= m %></label>
           <% } %>
         </td>
       </tr>
       <tr>
-        <td>相手のクラス</td>
-        <td>
+        <th>相手のクラス</th>
+        <td class="choices">
           <% for( let c of classes ) { %>
-          <label><input type="radio" name="opponent" value="<%= c %>" required><%= c %></label>
+          <label><input type="radio" name="opponent" value="<%= c %>" required><span class="cls" data-class="<%= c %>"><%= c %></span></label>
           <% } %>
         </td>
       </tr>
       <tr>
-        <td><label for="opponent_type">相手のデッキタイプ</label></td>
+        <th><label for="opponent_type">相手のデッキタイプ</label></th>
         <td><input type="text" name="opponent_type" id="opponent_type"></td>
       </tr>
       <tr>
-        <td>先攻・後攻</td>
-        <td>
+        <th>先攻・後攻</th>
+        <td class="choices">
           <% for( let t of turns ) { %>
           <label><input type="radio" name="turn" value="<%= t %>" required><%= t %></label>
           <% } %>
         </td>
       </tr>
       <tr>
-        <td>勝敗</td>
-        <td>
+        <th>勝敗</th>
+        <td class="choices">
           <% for( let r of results ) { %>
           <label><input type="radio" name="result" value="<%= r %>" required><%= r %></label>
           <% } %>
         </td>
       </tr>
       <tr>
-        <td><label for="turns">決着ターン</label></td>
+        <th><label for="turns">決着ターン</label></th>
         <td><input type="number" name="turns" id="turns" min="1" required>ターン</td>
       </tr>
       <tr>
-        <td><label for="memo">メモ</label></td>
+        <th><label for="memo">メモ</label></th>
         <td><input type="text" name="memo" id="memo"></td>
       </tr>
     </table>
-    <p><input type="submit" value="記録する"></p>
+    <p class="actions"><input class="btn" type="submit" value="記録する"> <a href="/matches">対戦履歴に戻る</a></p>
   </form>
-  <p><a href="/matches">対戦履歴に戻る</a></p>
+  </main>
 </body>
 </html>

@@ -1,0 +1,170 @@
+/* シャドバ戦績ノート 共通のスタイル */
+
+:root {
+  --bg: #f4f5f8;
+  --panel: #ffffff;
+  --text: #1f2330;
+  --sub: #6b7080;
+  --line: #dde0e8;
+  --accent: #2f5bd3;
+  --win: #1d7a45;
+  --lose: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.6;
+}
+
+/* ===== メニュー ===== */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 12px 24px;
+  background: #1c2233;
+}
+.nav a { color: #cfd6ea; text-decoration: none; }
+.nav a:hover { color: #ffffff; }
+.nav-title { color: #ffffff; font-weight: bold; margin-right: 12px; }
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 { font-size: 1.6em; margin: 0 0 16px; }
+h2 { font-size: 1.2em; margin: 28px 0 8px; }
+a { color: var(--accent); }
+small { color: var(--sub); }
+.hint { color: var(--sub); font-size: 0.9em; }
+
+/* ===== 表 ===== */
+.table-wrap { overflow-x: auto; }
+.table-wrap th, .table-wrap td { white-space: nowrap; }  /* スマホでは折り返さず横にスクロールさせる */
+table {
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+tr:first-child th { background: #eceef4; }
+table.detail th, table.form th { background: #f6f7fa; white-space: nowrap; }
+.memo { white-space: pre-wrap; }
+
+/* ===== ボタン ===== */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
+.btn {
+  display: inline-block;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { opacity: 0.85; }
+.btn.danger { background: var(--lose); }
+
+/* ===== 集計のカード ===== */
+.summary { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 130px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.card .label { color: var(--sub); font-size: 0.85em; }
+.card .value { font-size: 1.5em; font-weight: bold; }
+.card .sub { color: var(--sub); font-size: 0.85em; }
+
+/* ===== 入力欄 ===== */
+select, input[type="text"], input[type="number"], input[type="date"], textarea {
+  padding: 5px 8px;
+  border: 1px solid #c4c8d4;
+  border-radius: 4px;
+  font-size: 1em;
+  font-family: inherit;
+}
+textarea { width: 100%; min-width: 260px; }
+.choices label { display: inline-block; margin: 2px 12px 2px 0; }
+
+/* ===== クラスの色 ===== */
+.cls {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 0.85em;
+  white-space: nowrap;
+  background: #888888;
+}
+.cls[data-class="エルフ"] { background: #2e8b57; }
+.cls[data-class="ロイヤル"] { background: #b8901c; }
+.cls[data-class="ウィッチ"] { background: #5457c9; }
+.cls[data-class="ドラゴン"] { background: #d0662a; }
+.cls[data-class="ナイトメア"] { background: #7a3d9e; }
+.cls[data-class="ビショップ"] { background: #9c8657; }
+.cls[data-class="ネメシス"] { background: #1c94a8; }
+
+/* ===== 勝ち・負け ===== */
+.result {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+.result[data-result="勝ち"] { background: var(--win); }
+.result[data-result="負け"] { background: var(--lose); }
+
+/* ===== 勝率の円グラフ ===== */
+/* --p（勝率の数字）の分だけ緑，残りを赤で塗る．真ん中を白い円で隠してドーナツ型にする */
+.pie {
+  --size: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: conic-gradient(var(--win) calc(var(--p) * 1%), var(--lose) 0);
+}
+.pie::before {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background: var(--panel);
+}
+.pie span { position: relative; font-size: 1.4em; font-weight: bold; }
+.pie.empty { background: #dfe2ea; }
+.pie.small { --size: 26px; display: inline-flex; vertical-align: middle; }
+.pie.small::before { inset: 24%; }
+.pie.small span { display: none; }
+
+.side-by-side { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.pie-box { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pie-label { color: var(--sub); font-size: 0.85em; }
+.summary { align-items: center; }
+.notice { padding: 8px 12px; background: #e8eefc; border-radius: 6px; }

@@ -2,36 +2,39 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= data.name %>の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <h2><%= data.name %>の編集</h2>
-  <form action="/decks/update/<%= id %>" method="post">
-    <table>
-      <tr><th>項目</th><th>データ</th></tr>
-      <tr><td>ID</td><td><%= data.id %></td></tr>
-      <tr>
-        <td><label for="name">デッキ名</label></td>
-        <td><input type="text" name="name" id="name" value="<%= data.name %>" required></td>
-      </tr>
-      <tr>
-        <td>クラス</td>
-        <td>
-          <% let i = 1 %>
-          <% for( let c of classes ) { %>
-          <input type="radio" name="class" id="class<%= i %>" value="<%= c %>"<% if( c == data.class ) { %> checked<% } %> required>
-          <label for="class<%= i %>"><%= c %></label>
-          <% i += 1 %>
-          <% } %>
-        </td>
-      </tr>
-      <tr>
-        <td><label for="memo">メモ</label></td>
-        <td><input type="text" name="memo" id="memo" value="<%= data.memo %>"></td>
-      </tr>
-    </table>
-    <p><input type="submit" value="更新"></p>
-  </form>
-  <p><a href="/decks/<%= id %>">詳細に戻る</a>　<a href="/decks">デッキ一覧に戻る</a></p>
+  <%- include('nav') %>
+  <main>
+    <h1><%= data.name %>の編集</h1>
+    <form action="/decks/update/<%= id %>" method="post">
+      <table class="form">
+        <tr><th>ID</th><td><%= data.id %></td></tr>
+        <tr>
+          <th><label for="name">デッキ名</label></th>
+          <td><input type="text" name="name" id="name" value="<%= data.name %>" required></td>
+        </tr>
+        <tr>
+          <th>クラス</th>
+          <td class="choices">
+            <% let i = 1 %>
+            <% for( let c of classes ) { %>
+            <input type="radio" name="class" id="class<%= i %>" value="<%= c %>"<% if( c == data.class ) { %> checked<% } %> required>
+            <label for="class<%= i %>"><span class="cls" data-class="<%= c %>"><%= c %></span></label>
+            <% i += 1 %>
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <th><label for="memo">メモ</label></th>
+          <td><input type="text" name="memo" id="memo" value="<%= data.memo %>"></td>
+        </tr>
+      </table>
+      <p class="actions"><input class="btn" type="submit" value="更新"> <a href="/decks/<%= id %>">詳細に戻る</a> <a href="/decks">デッキ一覧に戻る</a></p>
+    </form>
+  </main>
 </body>
 </html>

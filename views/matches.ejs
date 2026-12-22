@@ -2,31 +2,43 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>対戦履歴</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <h2>シャドバ 対戦履歴</h2>
-  <% if( deck != "" ) { %>
-  <p>1つのデッキの対戦だけを表示しています．<a href="/matches">すべて表示する</a></p>
-  <% } %>
-  <p><%= rows.length %>試合　<%= win %>勝<%= rows.length - win %>敗　勝率 <%= rate( win, rows.length ) %></p>
-  <table>
-    <tr><th>日付</th><th>使ったデッキ</th><th>対戦形式</th><th>相手のクラス</th><th>相手のデッキタイプ</th><th>先攻・後攻</th><th>勝敗</th><th>決着ターン</th></tr>
-    <% for( let row of rows ) { %>
-    <tr>
-      <td><a href="/matches/<%= row.number %>"><%= row.data.date %></a></td>
-      <td><%= row.deck_name %></td>
-      <td><%= row.data.mode %></td>
-      <td><%= row.data.opponent %></td>
-      <td><%= row.data.opponent_type %></td>
-      <td><%= row.data.turn %></td>
-      <td><%= row.data.result %></td>
-      <td><%= row.data.turns %></td>
-    </tr>
+  <%- include('nav') %>
+  <main>
+    <h1>対戦履歴</h1>
+    <% if( deck != "" ) { %>
+    <p class="notice">1つのデッキの対戦だけを表示しています．<a href="/matches">すべて表示する</a></p>
     <% } %>
-  </table>
-  <p>日付をクリックすると詳細を表示します．</p>
-  <p><a href="/matches/create">対戦を記録する</a></p>
-  <p><a href="/decks">デッキ一覧へ</a></p>
+
+    <div class="summary">
+      <%- include('pie', { win: win, total: rows.length }) %>
+      <div class="card"><span class="label">試合数</span><span class="value"><%= rows.length %></span></div>
+      <div class="card"><span class="label">戦績</span><span class="value"><%= win %>勝<%= rows.length - win %>敗</span></div>
+    </div>
+
+    <p class="actions"><a class="btn" href="/matches/create">＋ 対戦を記録する</a></p>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>日付</th><th>使ったデッキ</th><th>対戦形式</th><th>相手</th><th>先攻・後攻</th><th>勝敗</th><th>ターン</th></tr>
+        <% for( let row of rows ) { %>
+        <tr>
+          <td><a href="/matches/<%= row.number %>"><%= row.data.date %></a></td>
+          <td><%= row.deck_name %></td>
+          <td><%= row.data.mode %></td>
+          <td><span class="cls" data-class="<%= row.data.opponent %>"><%= row.data.opponent %></span> <small><%= row.data.opponent_type %></small></td>
+          <td><%= row.data.turn %></td>
+          <td><span class="result" data-result="<%= row.data.result %>"><%= row.data.result %></span></td>
+          <td><%= row.data.turns %></td>
+        </tr>
+        <% } %>
+      </table>
+    </div>
+    <p class="hint">日付をクリックすると詳細を表示します．</p>
+  </main>
 </body>
 </html>

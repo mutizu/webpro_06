@@ -2,20 +2,33 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= data.name %></title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
-  <h2><%= data.name %>の詳細</h2>
-  <table>
-    <tr><th>項目</th><th>データ</th></tr>
-    <tr><td>ID</td><td><%= data.id %></td></tr>
-    <tr><td>デッキ名</td><td><%= data.name %></td></tr>
-    <tr><td>クラス</td><td><%= data.class %></td></tr>
-    <tr><td>メモ</td><td><%= data.memo %></td></tr>
-    <tr><td>戦績</td><td><%= record.win %>勝<%= record.total - record.win %>敗（勝率 <%= rate( record.win, record.total ) %>）</td></tr>
-  </table>
-  <p><a href="/decks/edit/<%= id %>">編集</a>　<a href="/decks/delete/<%= id %>">削除</a></p>
-  <p><a href="/matches?deck=<%= data.id %>">このデッキの対戦履歴を見る</a></p>
-  <p><a href="/decks">デッキ一覧に戻る</a></p>
+  <%- include('nav') %>
+  <main>
+    <h1><%= data.name %>の詳細</h1>
+    <div class="side-by-side">
+      <table class="detail">
+        <tr><th>ID</th><td><%= data.id %></td></tr>
+        <tr><th>デッキ名</th><td><%= data.name %></td></tr>
+        <tr><th>クラス</th><td><span class="cls" data-class="<%= data.class %>"><%= data.class %></span></td></tr>
+        <tr><th>メモ</th><td class="memo"><%= data.memo %></td></tr>
+        <tr><th>戦績（ランクマ）</th><td><%= record.win %>勝<%= record.total - record.win %>敗</td></tr>
+      </table>
+      <div class="pie-box">
+        <%- include('pie', { win: record.win, total: record.total }) %>
+        <span class="pie-label">ランクマッチの勝率</span>
+      </div>
+    </div>
+    <p class="actions">
+      <a class="btn" href="/decks/edit/<%= id %>">編集</a>
+      <a class="btn danger" href="/decks/delete/<%= id %>">削除</a>
+      <a href="/matches?deck=<%= data.id %>">このデッキの対戦履歴を見る</a>
+      <a href="/decks">デッキ一覧に戻る</a>
+    </p>
+  </main>
 </body>
 </html>
