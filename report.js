@@ -142,14 +142,22 @@ const match_modes = [ "ランクマッチ", "ルームマッチ" ];
 const match_turns = [ "先攻", "後攻" ];
 const match_results = [ "勝ち", "負け" ];
 
+// 今日の日付を「2026-12-22」の形で返す（登録フォームの初期値に使う）
+function today() {
+  const d = new Date();
+  const month = String( d.getMonth() + 1 ).padStart( 2, '0' );
+  const day = String( d.getDate() ).padStart( 2, '0' );
+  return d.getFullYear() + '-' + month + '-' + day;
+}
+
 // 1試合が1つのオブジェクト．deck_id で使ったデッキを表す
 let matches = [
-  { id:1, date:"2026-12-12", deck_id:1, mode:"ランクマッチ", opponent:"ナイトメア", opponent_type:"証拠ナイトメア", turn:"先攻", result:"勝ち", turns:8, memo:"" },
-  { id:2, date:"2026-12-12", deck_id:1, mode:"ランクマッチ", opponent:"エルフ", opponent_type:"アグロエルフ", turn:"後攻", result:"負け", turns:6, memo:"序盤の展開に追いつけなかった" },
-  { id:3, date:"2026-12-13", deck_id:2, mode:"ランクマッチ", opponent:"ビショップ", opponent_type:"うさぎビショップ", turn:"先攻", result:"負け", turns:10, memo:"" },
-  { id:4, date:"2026-12-13", deck_id:2, mode:"ルームマッチ", opponent:"ドラゴン", opponent_type:"ランプドラゴン", turn:"後攻", result:"勝ち", turns:9, memo:"" },
+  { id:1, date:"2026-12-12", deck_id:1, mode:"ランクマッチ", opponent:"ナイトメア", opponent_type:"証拠ナイトメア", turn:"先攻", result:"勝ち", turns:8, memo:"理論値先に削りきった" },
+  { id:2, date:"2026-12-12", deck_id:1, mode:"ランクマッチ", opponent:"ロイヤル", opponent_type:"証拠ロイヤル", turn:"後攻", result:"負け", turns:6, memo:"探偵もしくは殺人鬼！探偵が疾走するなよ" },
+  { id:3, date:"2026-12-13", deck_id:2, mode:"ランクマッチ", opponent:"ビショップ", opponent_type:"うさぎビショップ", turn:"先攻", result:"負け", turns:10, memo:"地に満ちてよ！手札捨てたら進化にナーフをするべき" },
+  { id:4, date:"2026-12-13", deck_id:3, mode:"ルームマッチ", opponent:"ドラゴン", opponent_type:"フェイスドラゴン", turn:"後攻", result:"勝ち", turns:9, memo:"顔ばっか殴って面処理しないのはよくないアグロで殴りきってやりましたよ" },
   { id:5, date:"2026-12-14", deck_id:4, mode:"ランクマッチ", opponent:"ロイヤル", opponent_type:"海賊ロイヤル", turn:"後攻", result:"勝ち", turns:8, memo:"ガロゼ投げて勝ち" },
-  { id:6, date:"2026-12-14", deck_id:3, mode:"ランクマッチ", opponent:"ネメシス", opponent_type:"謎のネメシス", turn:"先攻", result:"勝ち", turns:7, memo:"" },
+  { id:6, date:"2026-12-14", deck_id:3, mode:"ランクマッチ", opponent:"ネメシス", opponent_type:"謎のネメシス", turn:"先攻", result:"勝ち", turns:7, memo:"新AF？普通にガンダム作られてたら負けてた" },
 ];
 
 // 一覧
@@ -172,6 +180,15 @@ app.get("/matches", (req, res) => {
   res.render('matches', { rows: rows, win: win, deck: deck });
 });
 
+// 登録フォーム（デッキの一覧が必要なので，静的なHTMLではなくテンプレートにする）
+// /matches/:number より先に書く
+app.get("/matches/create", (req, res) => {
+  res.render('matches_new', {
+    decks: decks, classes: deck_classes, modes: match_modes, turns: match_turns, results: match_results,
+    today: today()
+  });
+});
+
 // 詳細表示（Read）
 app.get("/matches/:number", (req, res) => {
   const number = req.params.number;
@@ -181,6 +198,27 @@ app.get("/matches/:number", (req, res) => {
     return;
   }
   res.render('matches_detail', { id: number, data: detail, deck_name: deckName( detail.deck_id ) });
+});
+
+// 登録の処理（Create）
+app.post("/matches", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  let id = 1;
+  if( matches.length > 0 ) id = matches[ matches.length - 1 ].id + 1;
+  matches.push( {
+    id: id,
+    date: req.body.date,
+    deck_id: Number( req.body.deck_id ),
+    mode: req.body.mode,
+    opponent: req.body.opponent,
+    opponent_type: req.body.opponent_type,
+    turn: req.body.turn,
+    result: req.body.result,
+    turns: Number( req.body.turns ),
+    memo: req.body.memo
+  } );
+  console.log( matches );
+  res.redirect('/matches');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
