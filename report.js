@@ -221,4 +221,53 @@ app.post("/matches", (req, res) => {
   res.redirect('/matches');
 });
 
+// 編集フォーム（Update）
+app.get("/matches/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = matches[ number ];
+  if( detail == undefined ) {
+    res.send('その対戦は登録されていません');
+    return;
+  }
+  res.render('matches_edit', {
+    id: number, data: detail,
+    decks: decks, classes: deck_classes, modes: match_modes, turns: match_turns, results: match_results
+  });
+});
+
+// 更新の処理（Update）
+app.post("/matches/update/:number", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  const number = req.params.number;
+  const m = matches[ number ];
+  if( m == undefined ) {
+    res.send('その対戦は登録されていません');
+    return;
+  }
+  m.date = req.body.date;
+  m.deck_id = Number( req.body.deck_id );
+  m.mode = req.body.mode;
+  m.opponent = req.body.opponent;
+  m.opponent_type = req.body.opponent_type;
+  m.turn = req.body.turn;
+  m.result = req.body.result;
+  m.turns = Number( req.body.turns );
+  m.memo = req.body.memo;
+  console.log( matches );
+  // 変更した結果が確認できるように詳細ページへ移動する
+  res.redirect('/matches/' + number);
+});
+
+// 削除の処理（Delete）
+app.get("/matches/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( matches[ number ] == undefined ) {
+    res.send('その対戦は登録されていません');
+    return;
+  }
+  matches.splice( number, 1 );
+  console.log( matches );
+  res.redirect('/matches');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

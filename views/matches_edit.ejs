@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>対戦の編集</title>
+</head>
+<body>
+  <h2>対戦の編集</h2>
+  <form action="/matches/update/<%= id %>" method="post">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr>
+        <td><label for="date">日付</label></td>
+        <td><input type="date" name="date" id="date" value="<%= data.date %>" required></td>
+      </tr>
+      <tr>
+        <td>使ったデッキ</td>
+        <td>
+          <% for( let d of decks ) { %>
+          <label><input type="radio" name="deck_id" value="<%= d.id %>"<% if( d.id == data.deck_id ) { %> checked<% } %> required><%= d.name %></label>
+          <% } %>
+        </td>
+      </tr>
+      <tr>
+        <td>対戦形式</td>
+        <td>
+          <% for( let m of modes ) { %>
+          <label><input type="radio" name="mode" value="<%= m %>"<% if( m == data.mode ) { %> checked<% } %> required><%= m %></label>
+          <% } %>
+        </td>
+      </tr>
+      <tr>
+        <td>相手のクラス</td>
+        <td>
+          <% for( let c of classes ) { %>
+          <label><input type="radio" name="opponent" value="<%= c %>"<% if( c == data.opponent ) { %> checked<% } %> required><%= c %></label>
+          <% } %>
+        </td>
+      </tr>
+      <tr>
+        <td><label for="opponent_type">相手のデッキタイプ</label></td>
+        <td><input type="text" name="opponent_type" id="opponent_type" value="<%= data.opponent_type %>"></td>
+      </tr>
+      <tr>
+        <td>先攻・後攻</td>
+        <td>
+          <% for( let t of turns ) { %>
+          <label><input type="radio" name="turn" value="<%= t %>"<% if( t == data.turn ) { %> checked<% } %> required><%= t %></label>
+          <% } %>
+        </td>
+      </tr>
+      <tr>
+        <td>勝敗</td>
+        <td>
+          <% for( let r of results ) { %>
+          <label><input type="radio" name="result" value="<%= r %>"<% if( r == data.result ) { %> checked<% } %> required><%= r %></label>
+          <% } %>
+        </td>
+      </tr>
+      <tr>
+        <td><label for="turns">決着ターン</label></td>
+        <td><input type="number" name="turns" id="turns" min="1" value="<%= data.turns %>" required>ターン</td>
+      </tr>
+      <tr>
+        <td><label for="memo">メモ</label></td>
+        <td><input type="text" name="memo" id="memo" value="<%= data.memo %>"></td>
+      </tr>
+    </table>
+    <p><input type="submit" value="更新する"></p>
+  </form>
+  <p><a href="/matches/<%= id %>">詳細に戻る</a>　<a href="/matches">対戦履歴に戻る</a></p>
+</body>
+</html>
