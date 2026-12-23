@@ -200,3 +200,10 @@ tr.done td { color: #9a9eab; }
 .app-card.game { border-left-color: #8a5a00; }
 .app-card h2 { margin: 0 0 6px; }
 .app-card p { margin: 0; color: var(--sub); }
+
+/* ===== ゲームとレビュー ===== */
+.nav.game { background: #6b4a12; }  /* ゲームレビューは茶色系のメニューにする */
+.tag[data-status="プレイ中"] { background: #2f5bd3; color: #fff; }
+.tag[data-status="クリア済み"] { background: #1d7a45; color: #fff; }
+.tag[data-status="積みゲー"] { background: #e3e5ec; }
+.stars { color: #e0a800; letter-spacing: 2px; white-space: nowrap; }

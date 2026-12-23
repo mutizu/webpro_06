@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゲームとレビュー</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <%- include('nav', { site: 'game' }) %>
+  <main>
+    <h1>ゲームとレビュー</h1>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ID</th><th>タイトル</th><th>ジャンル</th><th>機種</th><th>状態</th><th>評価</th></tr>
+        <% let number = 0 %>
+        <% for( let row of data ) { %>
+        <tr>
+          <td><%= row.id %></td>
+          <td><a href="/games/<%= number %>"><%= row.title %></a></td>
+          <td><%= row.genre %></td>
+          <td><%= row.platform %></td>
+          <td><span class="tag" data-status="<%= row.status %>"><%= row.status %></span></td>
+          <td><span class="stars"><%= stars( row.rating ) %></span></td>
+        </tr>
+        <% number += 1 %>
+        <% } %>
+      </table>
+    </div>
+    <p class="hint">タイトルをクリックするとレビューを表示します．</p>
+    <p class="actions"><a class="btn" href="/games/create">＋ ゲームを追加する</a></p>
+  </main>
+</body>
+</html>

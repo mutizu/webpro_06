@@ -378,4 +378,110 @@ app.get("/todos/delete/:number", (req, res) => {
   res.redirect('/todos');
 });
 
+// ===== 4. プレイ中のゲームとレビュー =====
+
+// 選択肢
+const game_statuses = [ "プレイ中", "クリア済み", "積みゲー" ];
+const game_ratings = [ 1, 2, 3, 4, 5 ];
+
+// review の中の \n は改行
+let games = [
+  { id:1, title:"Shadowverse: Worlds Beyond", genre:"カードゲーム", platform:"スマホ", status:"プレイ中", rating:3, review:"頭ワンドリアリスちゃん追加されるからやる気でてる" },
+  { id:2, title:"Hollow Knight", genre:"メトロイドヴァニア", platform:"Steam", status:"クリア済み", rating:5, review:"初めてやったソウルライク作品だったけどすごい良かった\n光輝は諦めました" },
+  { id:3, title:"魔法少女ノ魔女裁判", genre:"ビジュアルノベル", platform:"Steam", status:"クリア済み", rating:5, review:"🌸:ちょっと待って！それはおかしいよ！瓶を炙ったら炙り瓶になるよ！" },
+  { id:4, title:"終焉魔女の旅々", genre:"カードゲーム", platform:"Steam", status:"プレイ中", rating:4, review:"ほぼ「Slay the Spire」キャラが可愛い女の子になって自作カード一枚だけ作れるのがGOOD\nでも学マスみたいにループが強いから後半消化ゲー" },
+  { id:5, title:"PUKEY GODDESS SHOT TRICK", genre:"カードゲーム？", platform:"Steam", status:"プレイ中", rating:4, review:"はっきり言ってゲーム性は皆無99口移しして勝ちの割とクソゲー\nでもファムが可愛いからオールおっけい！ダーリン〜！" },
+];
+
+// 評価（1〜5）を「★★★☆☆」のような文字にする
+function stars( rating ) {
+  let s = "";
+  for( let i = 1; i <= 5; i++ ) {
+    if( i <= rating ) s += "★";
+    else s += "☆";
+  }
+  return s;
+}
+app.locals.stars = stars;
+
+// 一覧
+app.get("/games", (req, res) => {
+  res.render('games_list', { data: games });
+});
+
+// 追加のフォーム（/games/:number より先に書く）
+app.get("/games/create", (req, res) => {
+  res.render('games_new', { statuses: game_statuses, ratings: game_ratings });
+});
+
+// 詳細表示（Read）
+app.get("/games/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = games[ number ];
+  if( detail == undefined ) {
+    res.send('そのゲームは登録されていません');
+    return;
+  }
+  res.render('games_detail', { id: number, data: detail });
+});
+
+// 追加の処理（Create）
+app.post("/games", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  let id = 1;
+  if( games.length > 0 ) id = games[ games.length - 1 ].id + 1;
+  games.push( {
+    id: id,
+    title: req.body.title,
+    genre: req.body.genre,
+    platform: req.body.platform,
+    status: req.body.status,
+    rating: Number( req.body.rating ),
+    review: req.body.review
+  } );
+  console.log( games );
+  res.redirect('/games');
+});
+
+// 編集フォーム（Update）
+app.get("/games/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = games[ number ];
+  if( detail == undefined ) {
+    res.send('そのゲームは登録されていません');
+    return;
+  }
+  res.render('games_edit', { id: number, data: detail, statuses: game_statuses, ratings: game_ratings });
+});
+
+// 更新の処理（Update）
+app.post("/games/update/:number", (req, res) => {
+  const number = req.params.number;
+  const g = games[ number ];
+  if( g == undefined ) {
+    res.send('そのゲームは登録されていません');
+    return;
+  }
+  g.title = req.body.title;
+  g.genre = req.body.genre;
+  g.platform = req.body.platform;
+  g.status = req.body.status;
+  g.rating = Number( req.body.rating );
+  g.review = req.body.review;
+  console.log( games );
+  res.redirect('/games/' + number);
+});
+
+// 削除の処理（Delete）
+app.get("/games/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( games[ number ] == undefined ) {
+    res.send('そのゲームは登録されていません');
+    return;
+  }
+  games.splice( number, 1 );
+  console.log( games );
+  res.redirect('/games');
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

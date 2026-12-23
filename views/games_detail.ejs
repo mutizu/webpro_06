@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= data.title %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <%- include('nav', { site: 'game' }) %>
+  <main>
+    <h1><%= data.title %></h1>
+    <table class="detail">
+      <tr><th>ID</th><td><%= data.id %></td></tr>
+      <tr><th>タイトル</th><td><%= data.title %></td></tr>
+      <tr><th>ジャンル</th><td><%= data.genre %></td></tr>
+      <tr><th>機種</th><td><%= data.platform %></td></tr>
+      <tr><th>状態</th><td><span class="tag" data-status="<%= data.status %>"><%= data.status %></span></td></tr>
+      <tr><th>評価</th><td><span class="stars"><%= stars( data.rating ) %></span>（<%= data.rating %>）</td></tr>
+      <tr><th>レビュー</th><td class="memo"><%= data.review %></td></tr>
+    </table>
+    <p class="actions">
+      <a class="btn" href="/games/edit/<%= id %>">編集</a>
+      <a class="btn danger" href="/games/delete/<%= id %>">削除</a>
+      <a href="/games">一覧に戻る</a>
+    </p>
+  </main>
+</body>
+</html>

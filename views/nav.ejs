@@ -1,9 +1,15 @@
 <%# 全ページ共通のメニュー．アプリごとに中身を変える %>
-<%# シャドバは include('nav')，やることリストは include('nav', { site: 'todo' }) で読み込む %>
+<%# シャドバは include('nav')，やることリストは include('nav', { site: 'todo' })，ゲームレビューは include('nav', { site: 'game' }) で読み込む %>
 <% if( locals.site == 'todo' ) { %>
 <header class="nav todo">
   <span class="nav-title">やることリスト</span>
   <a href="/todos">一覧</a>
+  <a href="/" class="nav-other">アプリ一覧</a>
+</header>
+<% } else if( locals.site == 'game' ) { %>
+<header class="nav game">
+  <span class="nav-title">ゲームとレビュー</span>
+  <a href="/games">一覧</a>
   <a href="/" class="nav-other">アプリ一覧</a>
 </header>
 <% } else { %>

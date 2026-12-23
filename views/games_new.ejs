@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゲームの追加</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <%- include('nav', { site: 'game' }) %>
+  <main>
+    <h1>ゲームの追加</h1>
+    <form action="/games" method="post">
+      <table class="form">
+        <tr><th><label for="title">タイトル</label></th><td><input type="text" name="title" id="title" required></td></tr>
+        <tr><th><label for="genre">ジャンル</label></th><td><input type="text" name="genre" id="genre"></td></tr>
+        <tr><th><label for="platform">機種</label></th><td><input type="text" name="platform" id="platform" placeholder="例：Steam，Switch，スマホ"></td></tr>
+        <tr>
+          <th>状態</th>
+          <td class="choices">
+            <% for( let s of statuses ) { %>
+            <label><input type="radio" name="status" value="<%= s %>" required> <span class="tag" data-status="<%= s %>"><%= s %></span></label>
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <th>評価</th>
+          <td class="choices">
+            <% for( let r of ratings ) { %>
+            <label><input type="radio" name="rating" value="<%= r %>" required> <span class="stars"><%= stars( r ) %></span></label><br>
+            <% } %>
+          </td>
+        </tr>
+        <tr><th><label for="review">レビュー</label></th><td><textarea name="review" id="review" rows="4"></textarea></td></tr>
+      </table>
+      <p class="actions"><input class="btn" type="submit" value="追加する"> <a href="/games">一覧に戻る</a></p>
+    </form>
+  </main>
+</body>
+</html>
