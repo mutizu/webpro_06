@@ -300,6 +300,11 @@ app.get("/todos", (req, res) => {
   res.render('todos', { data: todos, left: left });
 });
 
+// 追加のフォーム（/todos/:number より先に書く）
+app.get("/todos/create", (req, res) => {
+  res.render('todos_new', { priorities: todo_priorities, statuses: todo_statuses });
+});
+
 // 詳細表示（Read）
 app.get("/todos/:number", (req, res) => {
   const number = req.params.number;
@@ -309,6 +314,68 @@ app.get("/todos/:number", (req, res) => {
     return;
   }
   res.render('todos_detail', { id: number, data: detail });
+});
+
+// 追加の処理（Create）
+app.post("/todos", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  let id = 1;
+  if( todos.length > 0 ) id = todos[ todos.length - 1 ].id + 1;
+  let deadline = req.body.deadline;
+  if( deadline == "" ) deadline = "なし";  // 期限を書かなかったら「なし」にする
+  todos.push( {
+    id: id,
+    title: req.body.title,
+    deadline: deadline,
+    priority: req.body.priority,
+    status: req.body.status,
+    memo: req.body.memo
+  } );
+  console.log( todos );
+  res.redirect('/todos');
+});
+
+// 編集フォーム（Update）
+app.get("/todos/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = todos[ number ];
+  if( detail == undefined ) {
+    res.send('そのやることは登録されていません');
+    return;
+  }
+  res.render('todos_edit', { id: number, data: detail, priorities: todo_priorities, statuses: todo_statuses });
+});
+
+// 更新の処理（Update）
+app.post("/todos/update/:number", (req, res) => {
+  // 本来は各項目が正しいか厳重にチェックする
+  const number = req.params.number;
+  const t = todos[ number ];
+  if( t == undefined ) {
+    res.send('そのやることは登録されていません');
+    return;
+  }
+  let deadline = req.body.deadline;
+  if( deadline == "" ) deadline = "なし";
+  t.title = req.body.title;
+  t.deadline = deadline;
+  t.priority = req.body.priority;
+  t.status = req.body.status;
+  t.memo = req.body.memo;
+  console.log( todos );
+  res.redirect('/todos/' + number);
+});
+
+// 削除の処理（Delete）
+app.get("/todos/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( todos[ number ] == undefined ) {
+    res.send('そのやることは登録されていません');
+    return;
+  }
+  todos.splice( number, 1 );
+  console.log( todos );
+  res.redirect('/todos');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

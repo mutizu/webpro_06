@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>やることの追加</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <%- include('nav', { site: 'todo' }) %>
+  <main>
+    <h1>やることの追加</h1>
+    <form action="/todos" method="post">
+      <table class="form">
+        <tr>
+          <th><label for="title">タイトル</label></th>
+          <td><input type="text" name="title" id="title" required></td>
+        </tr>
+        <tr>
+          <th><label for="deadline">期限</label></th>
+          <td><input type="text" name="deadline" id="deadline" placeholder="例：2026-12-25"> <small>（空のときは「なし」になる）</small></td>
+        </tr>
+        <tr>
+          <th>優先度</th>
+          <td class="choices">
+            <% for( let p of priorities ) { %>
+            <label><input type="radio" name="priority" value="<%= p %>" required> <span class="tag" data-priority="<%= p %>"><%= p %></span></label>
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <th>状態</th>
+          <td class="choices">
+            <% for( let s of statuses ) { %>
+            <label><input type="radio" name="status" value="<%= s %>" required> <span class="tag" data-status="<%= s %>"><%= s %></span></label>
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <th><label for="memo">メモ</label></th>
+          <td><input type="text" name="memo" id="memo"></td>
+        </tr>
+      </table>
+      <p class="actions"><input class="btn" type="submit" value="追加する"> <a href="/todos">やることリストに戻る</a></p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>やることの編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <%- include('nav', { site: 'todo' }) %>
+  <main>
+    <h1>やることの編集</h1>
+    <form action="/todos/update/<%= id %>" method="post">
+      <table class="form">
+        <tr><th>ID</th><td><%= data.id %></td></tr>
+        <tr>
+          <th><label for="title">タイトル</label></th>
+          <td><input type="text" name="title" id="title" value="<%= data.title %>" required></td>
+        </tr>
+        <tr>
+          <th><label for="deadline">期限</label></th>
+          <td><input type="text" name="deadline" id="deadline" value="<%= data.deadline %>"> <small>（空のときは「なし」になる）</small></td>
+        </tr>
+        <tr>
+          <th>優先度</th>
+          <td class="choices">
+            <% for( let p of priorities ) { %>
+            <label><input type="radio" name="priority" value="<%= p %>"<% if( p == data.priority ) { %> checked<% } %> required> <span class="tag" data-priority="<%= p %>"><%= p %></span></label>
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <th>状態</th>
+          <td class="choices">
+            <% for( let s of statuses ) { %>
+            <label><input type="radio" name="status" value="<%= s %>"<% if( s == data.status ) { %> checked<% } %> required> <span class="tag" data-status="<%= s %>"><%= s %></span></label>
+            <% } %>
+          </td>
+        </tr>
+        <tr>
+          <th><label for="memo">メモ</label></th>
+          <td><input type="text" name="memo" id="memo" value="<%= data.memo %>"></td>
+        </tr>
+      </table>
+      <p class="actions"><input class="btn" type="submit" value="更新する"> <a href="/todos/<%= id %>">詳細に戻る</a> <a href="/todos">やることリストに戻る</a></p>
+    </form>
+  </main>
+</body>
+</html>
