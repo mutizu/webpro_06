@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>やることリスト</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <%- include('nav', { site: 'todo' }) %>
+  <main>
+    <h1>やることリスト</h1>
+    <p>まだ終わっていないこと：<strong><%= left %>件</strong></p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ID</th><th>タイトル</th><th>期限</th><th>優先度</th><th>状態</th></tr>
+        <% let number = 0 %>
+        <% for( let row of data ) { %>
+        <tr<% if( row.status == "完了" ) { %> class="done"<% } %>>
+          <td><%= row.id %></td>
+          <td><a href="/todos/<%= number %>"><%= row.title %></a></td>
+          <td><%= row.deadline %></td>
+          <td><span class="tag" data-priority="<%= row.priority %>"><%= row.priority %></span></td>
+          <td><span class="tag" data-status="<%= row.status %>"><%= row.status %></span></td>
+        </tr>
+        <% number += 1 %>
+        <% } %>
+      </table>
+    </div>
+    <p class="hint">タイトルをクリックすると詳細を表示します．</p>
+  </main>
+</body>
+</html>

@@ -1,12 +1,17 @@
 "use strict";
 // レポート用のWebアプリ
-// 起動：node report.js → http://localhost:8080/decks または http://localhost:8080/matches
+// 起動：node report.js → http://localhost:8080/ （トップページから各アプリへ）
 const express = require("express");
 const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
+
+// トップページ：3つのアプリへのリンクを並べる
+app.get("/", (req, res) => {
+  res.render('index');
+});
 
 // ===== 1. シャドバ デッキ管理 =====
 
@@ -268,6 +273,42 @@ app.get("/matches/delete/:number", (req, res) => {
   matches.splice( number, 1 );
   console.log( matches );
   res.redirect('/matches');
+});
+
+// ===== 3. やることリスト =====
+
+// 選択肢
+const todo_priorities = [ "最高", "高", "中", "低" ];
+const todo_statuses = [ "未着手", "作業中", "完了" ];
+
+// 期限は「なし」や「2027-1-??」のような書き方もしたいので，日付ではなく文字列で持つ
+let todos = [
+  { id:1, title:"Webプロのレポート", deadline:"2026-12-25", priority:"高", status:"作業中", memo:"仕様書がまだ" },
+  { id:2, title:"自作ゲーム", deadline:"なし", priority:"高", status:"作業中", memo:"細かい所がまだ" },
+  { id:3, title:"AIクネクネで作ってる謎のなんか", deadline:"なし", priority:"低", status:"作業中", memo:"作り込みが微妙" },
+  { id:4, title:"デーサイの再テスト", deadline:"2027-1-??", priority:"最高", status:"未着手", memo:"まだ全く対策してないです" },
+  { id:5, title:"デスクトップ組む", deadline:"なし", priority:"中", status:"作業中", memo:"お金が溜まったら...ね？" },
+];
+
+// 一覧
+app.get("/todos", (req, res) => {
+  // 完了していないものの数を数える
+  let left = 0;
+  for( let t of todos ) {
+    if( t.status != "完了" ) left += 1;
+  }
+  res.render('todos', { data: todos, left: left });
+});
+
+// 詳細表示（Read）
+app.get("/todos/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = todos[ number ];
+  if( detail == undefined ) {
+    res.send('そのやることは登録されていません');
+    return;
+  }
+  res.render('todos_detail', { id: number, data: detail });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
